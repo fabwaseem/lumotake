@@ -41,8 +41,8 @@ All pictures show generated test sources or the invented sample that comes with 
 | System | File |
 |---|---|
 | Windows 10 (2004) or 11, x64 | `Lumotake_<version>_x64-setup.exe` from [Releases](https://github.com/fabwaseem/lumotake/releases) |
-| Linux | Not supported yet, contributions are welcome |
-| macOS | Not supported yet, contributions are welcome |
+| Linux | Not supported yet; contributions are welcome |
+| macOS | Not supported yet; contributions are welcome |
 
 The installer is not signed, so Windows shows a warning. [How to install and check it](docs/INSTALL.md).
 
@@ -58,15 +58,11 @@ The [user guide](docs/USER_GUIDE.md) covers the rest.
 
 ## Platforms
 
-| | Windows | Linux | macOS |
-|---|---|---|---|
-| Recording, editing, export | Yes | Planned | Planned |
-| Shared core: steps, zooms, takes, timeline, project files | Yes | Builds and passes its tests, not usable as an app | Type-checked only, not usable as an app |
-| Tried by a person | Not yet, only automated tests | No | No |
+Lumotake runs on Windows only. Linux and macOS are not supported yet; contributions are welcome. No person has tried this version yet, only automated tests.
 
-Capture, encoding, drawing and text recognition use Windows itself. There is no Linux or macOS app until they have a real equivalent there. The [architecture](docs/ARCHITECTURE.md) shows what is missing.
+Capture, encoding, drawing and text recognition use Windows itself. The [architecture](docs/ARCHITECTURE.md) lists what another system would need.
 
-This is version 0.1.0, and nobody outside the project has tried it. Automated tests use generated windows, sound, camera and pointer. Physical microphones and cameras, recording a whole screen or an area, and AMD and Intel video encoders have not been tried.
+Automated tests use generated windows, sound, camera and pointer. Physical microphones and cameras, recording a whole screen or an area, and AMD and Intel video encoders have not been tried.
 
 ## Privacy
 

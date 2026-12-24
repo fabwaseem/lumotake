@@ -10,9 +10,9 @@ There are no dates. Ideas and help are welcome in the [issues](https://github.co
 - A signed installer
 - A test with a real screen reader
 
-## Planned: Linux and macOS
+## Not supported: Linux and macOS
 
-The shared core already builds on Linux and passes its tests there. The recorder, encoder, drawing and text recognition do not exist for these systems yet. An app will appear when recording works, not before. [Architecture](docs/ARCHITECTURE.md) lists the missing parts.
+Lumotake is for Windows. Linux and macOS are not supported yet; contributions are welcome. [Architecture](docs/ARCHITECTURE.md) lists what a port would need.
 
 ## Later
 

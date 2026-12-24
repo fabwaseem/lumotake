@@ -4,7 +4,7 @@
 
 **Can I use it for work, and sell the videos?** Yes. The licence covers the program, not what you make with it.
 
-**Does it work on Linux or macOS?** Not yet. See the [roadmap](../ROADMAP.md).
+**Does it work on Linux or macOS?** No, only on Windows. Contributions are welcome.
 
 **Why does Windows warn me?** The installer is not signed. [Install](INSTALL.md) shows how to check it.
 

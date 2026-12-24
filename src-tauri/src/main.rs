@@ -8,9 +8,9 @@ fn main() {
     lumotake_lib::run();
 }
 
-/// Recording and encoding exist only for Windows so far, so there is no app to open elsewhere.
+/// Recording and encoding exist only for Windows, so there is no app to open elsewhere.
 #[cfg(not(windows))]
 fn main() -> std::process::ExitCode {
-    eprintln!("Lumotake records on Windows only for now. Linux and macOS are planned: https://github.com/fabwaseem/lumotake");
+    eprintln!("Lumotake runs on Windows only.");
     std::process::ExitCode::FAILURE
 }

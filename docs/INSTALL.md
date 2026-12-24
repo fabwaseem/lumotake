@@ -24,7 +24,7 @@ The long value must be the same as the one next to the file name in `SHA256SUMS.
 
 ## Linux and macOS
 
-There is no app for these systems yet. See the [roadmap](../ROADMAP.md).
+Not supported yet; contributions are welcome.
 
 ## Remove it
 
