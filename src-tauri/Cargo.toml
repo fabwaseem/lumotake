@@ -1,0 +1,73 @@
+[package]
+name = "lumotake"
+version = "0.1.0"
+description = "Product demos you can keep up to date"
+authors = ["Waseem Anjum"]
+repository = "https://github.com/fabwaseem/lumotake"
+license = "AGPL-3.0-only"
+publish = false
+edition = "2024"
+rust-version = "1.90"
+
+[lib]
+name = "lumotake_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+rusqlite = { version = "0.44", features = ["bundled"] }
+parking_lot = "0.12"
+tiny-skia = "0.12"
+fontdue = "0.9"
+regex = { version = "1", default-features = false, features = ["std", "unicode"] }
+
+# Capture, encoding and the app itself exist only for Windows so far.
+[target.'cfg(windows)'.dependencies]
+tauri = { version = "=2.13.1", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-global-shortcut = "=2.4.1"
+tauri-plugin-window-state = "2.5.1"
+tauri-plugin-updater = "2.14.1"
+tauri-plugin-opener = "2.7.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+crossbeam-channel = "0.5"
+bytemuck = { version = "1.25", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp"] }
+gif = "0.14"
+windows-capture = "=2.0.1"
+wasapi = "0.28"
+webview2-com = "0.39"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62.2"
+features = [
+  "Media_Ocr", "Graphics_Imaging", "Storage_Streams", "Foundation", "Foundation_Collections", "Globalization",
+  "Win32_Foundation", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Direct3D_Fxc",
+  "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
+  "Win32_Media", "Win32_Media_MediaFoundation", "Win32_Media_KernelStreaming", "Win32_System_Com", "Win32_System_Com_StructuredStorage",
+  "Win32_System_Performance", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_Variant",
+  "Win32_Storage_Xps", "Win32_Storage_FileSystem", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_HiDpi", "Win32_UI_Controls", "Win32_UI_Shell", "Win32_Devices_HumanInterfaceDevice"
+]
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"

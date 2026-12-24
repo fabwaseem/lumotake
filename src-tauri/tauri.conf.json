@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lumotake",
+  "version": "0.1.0",
+  "identifier": "app.lumotake.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1431",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Lumotake",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 1000,
+        "minHeight": 660,
+        "decorations": false,
+        "shadow": true,
+        "visible": false,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'",
+      "devCsp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Waseem Anjum",
+    "copyright": "Copyright © 2026 Waseem Anjum",
+    "homepage": "https://github.com/fabwaseem/lumotake",
+    "license": "AGPL-3.0-only",
+    "category": "Video",
+    "shortDescription": "Product demos you can keep up to date",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "resources": { "../LICENSE": "licenses/Lumotake-AGPL-3.0.txt", "assets/hanken-grotesk/OFL.txt": "licenses/HankenGrotesk-OFL.txt", "../THIRD-PARTY.txt": "licenses/third-party.txt" },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico" }
+    }
+  },
+  "plugins": { "updater": { "pubkey": "", "endpoints": [] } }
+}
